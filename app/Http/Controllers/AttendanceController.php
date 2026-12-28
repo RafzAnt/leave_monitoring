@@ -132,8 +132,8 @@ class AttendanceController extends Controller
             ->when($employeeFilter, fn ($query) => $query->whereKey($employeeFilter))
             ->when($search !== '', function ($query) use ($search): void {
                 $query->where(function ($employeeQuery) use ($search): void {
-                    $employeeQuery->where('name', 'like', '%'.$search.'%')
-                        ->orWhere('employee_id', 'like', '%'.$search.'%');
+                    $employeeQuery->whereLike('name', '%'.$search.'%')
+                        ->orWhereLike('employee_id', '%'.$search.'%');
                 });
             })
             ->orderBy('name')
