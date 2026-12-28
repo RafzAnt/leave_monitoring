@@ -1,0 +1,159 @@
+/* ==========================================================================
+   CS Form No. 6 (Revised 2020) Application for Leave, printed on A4.
+   The sheet copies the Excel workbook: column widths, row heights and text
+   are in points at 100%, then the sheet is scaled down to fit one A4 page
+   the same way Excel's "Fit to 1 page" print setting does.
+   ========================================================================== */
+
+.leave-print-form{display:none;color:#000;background:#fff;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
+.leave-print-form *{font-family:inherit}
+
+.csf6-page{width:100%;break-inside:avoid;page-break-inside:avoid}
+.csf6-page+.csf6-page{break-before:page;page-break-before:always}
+
+.csf6-sheet{
+    position:relative;
+    display:grid;
+    grid-template-columns:9.75pt 13.5pt 94.5pt 91.5pt 91.5pt 23.25pt 13.5pt 13.5pt 241.5pt;
+    grid-template-rows:33pt 48.75pt 39pt 16.5pt 25.5pt 25.5pt 9pt 19.5pt 19.5pt 8.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 14.25pt 5.25pt 13.5pt 5.25pt 13.5pt 5.25pt 13.5pt 6.75pt 17.25pt 5.25pt 13.5pt 5.25pt 13.5pt 18.75pt 20.25pt 21.75pt 20.25pt 4.5pt 13.5pt 5.25pt 13.5pt 13.5pt 13.5pt 13.5pt 33pt 22.5pt 19.5pt 13.5pt 13.5pt 13.5pt 78pt;
+    width:592.5pt;
+    height:953.25pt;
+    margin:0 auto;
+    overflow:hidden;
+    color:#000;
+    font-size:10pt;
+    line-height:1.15;
+    zoom:.825;
+}
+
+/* Cell text: Excel aligns to the bottom-left by default and lets text spill into empty neighbours. */
+.csf6-cell{display:flex;align-items:flex-end;min-width:0;padding:0 1.5pt;white-space:pre;overflow:visible}
+.csf6-cell.is-top{align-items:flex-start}
+.csf6-cell.is-middle{align-items:center}
+.csf6-cell.is-center{justify-content:center;text-align:center}
+.csf6-cell.is-wrap{white-space:normal}
+.csf6-cell.is-indent-1{padding-left:9pt}
+.csf6-cell.is-indent-6{padding-left:46.5pt}
+.csf6-sheet .is-bold{font-weight:700}
+.csf6-sheet .is-italic{font-style:italic}
+.csf6-sheet .csf6-size-11{font-size:11pt}
+
+.leave-print-form .csf6-calibri,
+.leave-print-form .csf6-value{font-family:Calibri,Carlito,"Liberation Sans",Arial,sans-serif}
+.csf6-form-number{font-size:9pt;line-height:1.22}
+.csf6-agency{line-height:1.15}
+.csf6-title{font-size:18pt;font-weight:700}
+.csf6-section-title{font-size:12pt;font-weight:700}
+.leave-print-form .csf6-citation{font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;font-size:8pt;font-stretch:condensed}
+
+.csf6-logo{position:absolute;top:24.8pt;left:22.55pt;width:127pt;height:64.5pt}
+.leave-print-form .csf6-stamp{
+    position:absolute;
+    top:40.5pt;
+    left:470.2pt;
+    display:flex;
+    width:90pt;
+    height:24.7pt;
+    align-items:center;
+    justify-content:center;
+    border:.75pt dashed #808080;
+    font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+    font-size:8pt;
+    font-stretch:condensed;
+}
+
+/*
+   Borders: thin lines are 1px like Excel's "thin" style. Excel's double line is 3px at 100%;
+   4px here keeps it at 3px after the sheet zoom so browsers still draw two separate lines.
+*/
+.csf6-frame{border:1px solid #000;pointer-events:none}
+.csf6-line-top{border-top:1px solid #000}
+.csf6-line-top.is-double{border-top:4px double #000}
+.csf6-line-bottom{border-bottom:1px solid #000}
+.csf6-line-right{border-right:1px solid #000}
+.csf6-band{border-top:4px double #000;border-bottom:4px double #000}
+
+/* Check boxes (Excel form controls). */
+/* Checkboxes are drawn larger than the workbook's so they stand out; labels keep their workbook position. */
+.csf6-option{--csf6-check-offset:7.5pt;display:flex;align-items:center;min-width:0;white-space:pre}
+.csf6-option.is-right{--csf6-check-offset:11.3pt}
+.csf6-checkbox{position:relative;box-sizing:border-box;flex:0 0 10.5pt;width:10.5pt;height:10.5pt;margin-left:var(--csf6-check-offset);border:1.1pt solid #000;background:#fff}
+.csf6-checkbox.is-checked::after{
+    content:"";
+    position:absolute;
+    top:.2pt;
+    left:2.6pt;
+    box-sizing:content-box;
+    width:2.4pt;
+    height:5.2pt;
+    border:solid #000;
+    border-width:0 2pt 2pt 0;
+    transform:rotate(42deg);
+}
+.csf6-option-label{margin-left:6.75pt}
+
+/* 7.A leave credits table. */
+.leave-print-form .csf6-credits{width:100%;min-width:0;height:100%;border-collapse:collapse;table-layout:fixed}
+.leave-print-form .csf6-credits td{
+    height:13.5pt;
+    padding:0 1.5pt;
+    border:1px solid #000;
+    background:none;
+    color:#000;
+    font-size:10pt;
+    line-height:1;
+    text-align:center;
+    vertical-align:middle;
+    white-space:nowrap;
+}
+.leave-print-form .csf6-credits td.csf6-credit-value{font-family:Calibri,Carlito,"Liberation Sans",Arial,sans-serif;font-size:11pt;font-weight:700}
+
+/* Filled-in values: Excel text boxes in Calibri 11 bold with the default 0.1" x 0.05" insets. */
+.csf6-value{
+    position:absolute;
+    display:flex;
+    padding:3.6pt 7.2pt;
+    color:#000;
+    font-size:11pt;
+    font-weight:700;
+    line-height:1.22;
+    white-space:nowrap;
+}
+.csf6-value.is-top{align-items:flex-start}
+.csf6-value.is-middle{align-items:center}
+.csf6-value.is-center{justify-content:center;text-align:center}
+.csf6-value.is-flush{padding:0}
+
+/* Page 2: the workbook's instructions sheet, printed at its 91% scale with 0.75" top margin. */
+.csf6-instructions-page{padding-top:28.5pt}
+.csf6-instructions{display:block;width:491.4pt;height:auto;margin:0 auto}
+
+@media print{
+    body.printing-application .leave-print-form{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    /* The form's 9mm margins are padding on each sheet, so its page needs no margin and the
+       browser has no room to print its date, title, URL, and page-number headers and footers. */
+    body.printing-application .leave-print-form .csf6-page{page:csf6-form;box-sizing:border-box;padding:9mm}
+    body.printing-application .leave-print-form .csf6-instructions-page{padding-top:calc(9mm + 28.5pt)}
+}
+@page csf6-form{size:A4 portrait;margin:0}
+
+/* Pending applications: on-screen preview only, never printed. */
+.leave-view-dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 18px 55px rgba(0,0,0,.24)}
+.leave-view-dialog::backdrop{background:rgba(4,28,52,.58)}
+.leave-view-dialog-head{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.leave-view-dialog-head h3{color:var(--dark);font-size:16px;overflow-wrap:anywhere}
+.leave-view-dialog-head p{margin-top:5px;color:var(--orange);font-size:12px;line-height:1.4}
+.leave-view-dialog-body{padding:18px;overflow-x:auto;background:#e3e8ed}
+.leave-view-dialog-body .leave-print-form{display:block;width:max-content;margin:0 auto;background:none}
+/* Each page is drawn as a sheet of A4 paper with the same 9mm margins the printout uses. */
+.leave-view-dialog-body .csf6-page{box-sizing:border-box;width:210mm;height:297mm;padding:9mm;overflow:hidden;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.leave-view-dialog-body .csf6-page+.csf6-page{margin-top:18px}
+.leave-view-dialog-body .csf6-instructions-page{padding-top:calc(9mm + 28.5pt)}
+.application-form-link{color:var(--blue);font-weight:600;text-decoration:none}
+.application-form-link:hover,.application-form-link:focus-visible{text-decoration:underline}
+.application-form-message{padding:48px 12px;color:var(--muted);font-size:13px;text-align:center}
+.application-form-page{min-height:100vh}
+
+@media print{
+    .leave-view-dialog,.leave-view-dialog::backdrop{display:none!important}
+}
