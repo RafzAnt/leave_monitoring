@@ -26,7 +26,7 @@
                         <td style="padding:4px 16px 14px;font-family:Consolas,Menlo,monospace"><strong>{{ $temporaryPassword }}</strong></td>
                     </tr>
                 </table>
-                <p style="margin:0 0 20px"><a href="{{ route('login') }}" style="display:inline-block;padding:11px 22px;border-radius:8px;background:#07569b;color:#ffffff;font-weight:bold;text-decoration:none">Sign in</a></p>
+                <p style="margin:0 0 20px"><a href="{{ $signInUrl }}" style="display:inline-block;padding:11px 22px;border-radius:8px;background:#07569b;color:#ffffff;font-weight:bold;text-decoration:none">Sign in</a></p>
                 <p style="margin:0;color:#6f8193;font-size:12px">Keep this email private and do not share your password. If you did not expect this account, tell the system administrator.</p>
             </td>
         </tr>

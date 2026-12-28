@@ -6,6 +6,6 @@ Account type: Employee
 Username: {!! $employee->username !!}
 Password: {!! $temporaryPassword !!}
 
-Sign in: {!! route('login') !!}
+Sign in: {!! $signInUrl !!}
 
 Keep this email private and do not share your password. If you did not expect this account, tell the system administrator.

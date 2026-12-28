@@ -12,13 +12,38 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View|RedirectResponse
+    public function showLogin(Request $request): View|RedirectResponse
     {
         if (Auth::check()) {
             return redirect()->route(Auth::user()->role === 'admin' ? 'admin.page' : 'employee.page', ['page' => 'dashboard']);
         }
 
-        return view('auth.login');
+        return view('auth.login', $this->signInDetails($request));
+    }
+
+    /**
+     * Show a short "please wait" page for the link in the new account email, which then opens the
+     * login form with the account type and username already filled in.
+     */
+    public function redirectToLogin(Request $request): View
+    {
+        return view('auth.redirect', ['loginUrl' => route('login', $this->signInDetails($request))]);
+    }
+
+    /**
+     * Read the account type and username that a sign-in link carries. Passwords are never read from
+     * a link, because links are kept in browser history and server logs.
+     *
+     * @return array{role: string, username: string}
+     */
+    private function signInDetails(Request $request): array
+    {
+        $username = $request->query('username');
+
+        return [
+            'role' => $request->query('role') === 'employee' ? 'employee' : 'admin',
+            'username' => is_string($username) ? Str::limit(trim($username), 255, '') : '',
+        ];
     }
 
     public function login(Request $request): RedirectResponse

@@ -33,15 +33,42 @@ class EmployeeAccountEmailTest extends TestCase
 
     public function test_the_email_shows_the_password_exactly_as_the_admin_typed_it(): void
     {
-        $employee = User::factory()->make(['first_name' => 'Maria', 'username' => 'maria.santos']);
+        $employee = User::factory()->make(['first_name' => 'Maria', 'username' => 'maria.santos', 'role' => 'employee']);
 
         $mail = new EmployeeAccountCreated($employee, 'A*b_c*<d>&"9`[x](y)');
 
         $mail->assertSeeInHtml('maria.santos')
             ->assertSeeInHtml('A*b_c*<d>&"9`[x](y)')
-            ->assertSeeInHtml(route('login'))
             ->assertSeeInText('Username: maria.santos')
             ->assertSeeInText('Password: A*b_c*<d>&"9`[x](y)');
+    }
+
+    public function test_the_email_link_waits_and_then_opens_the_login_form_filled_in_for_the_employee(): void
+    {
+        $employee = User::factory()->create(['username' => 'maria.santos', 'role' => 'employee']);
+        $signInUrl = route('login.redirect', ['role' => 'employee', 'username' => 'maria.santos']);
+        $loginUrl = route('login', ['role' => 'employee', 'username' => 'maria.santos']);
+
+        $mail = new EmployeeAccountCreated($employee, 'Initial-Password-2026!');
+        $mail->assertSeeInHtml($signInUrl)->assertSeeInText($signInUrl);
+
+        $this->get($signInUrl)
+            ->assertOk()
+            ->assertSeeText('Please wait, redirecting to login form...')
+            ->assertSee('<meta http-equiv="refresh" content="2;url='.e($loginUrl).'">', false);
+
+        $this->get($loginUrl)
+            ->assertOk()
+            ->assertSee('<input type="radio" name="role" value="employee" checked>', false)
+            ->assertSee('value="maria.santos"', false);
+    }
+
+    public function test_the_sign_in_link_ignores_an_unknown_account_type_and_an_invalid_username(): void
+    {
+        $this->get(route('login', ['role' => 'owner', 'username' => ['x']]))
+            ->assertOk()
+            ->assertSee('<input type="radio" name="role" value="admin" checked>', false)
+            ->assertDontSee('value="x"', false);
     }
 
     public function test_an_account_without_an_email_address_is_created_and_sends_nothing(): void

@@ -31,6 +31,12 @@ class EmployeeAccountCreated extends Mailable
         return new Content(
             view: 'mail.employee-account-created',
             text: 'mail.employee-account-created-text',
+            with: [
+                'signInUrl' => route('login.redirect', [
+                    'role' => $this->employee->role,
+                    'username' => $this->employee->username,
+                ]),
+            ],
         );
     }
 }

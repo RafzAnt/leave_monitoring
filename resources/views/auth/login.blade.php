@@ -33,14 +33,14 @@
                 <legend class="auth-hidden">Account type</legend>
                 <div class="auth-role-options">
                     <label class="auth-role">
-                        <input type="radio" name="role" value="admin" @checked(old('role', 'admin') === 'admin')>
+                        <input type="radio" name="role" value="admin" @checked(old('role', $role) === 'admin')>
                         <span>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                             Administrator
                         </span>
                     </label>
                     <label class="auth-role">
-                        <input type="radio" name="role" value="employee" @checked(old('role') === 'employee')>
+                        <input type="radio" name="role" value="employee" @checked(old('role', $role) === 'employee')>
                         <span>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/></svg>
                             Employee
@@ -57,11 +57,11 @@
                         id="login-identifier"
                         type="text"
                         name="username"
-                        value="{{ old('username', old('email')) }}"
+                        value="{{ old('username', old('email', $username)) }}"
                         placeholder="e.g. juan.delacruz"
                         autocomplete="username"
                         required
-                        autofocus
+                        @if ($username === '') autofocus @endif
                         @if ($errors->any()) aria-invalid="true" aria-describedby="login-error" @endif
                     >
                 </div>
@@ -71,7 +71,7 @@
                 <label for="password">Password</label>
                 <div class="auth-input has-toggle">
                     <svg class="auth-input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                    <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required @if ($username !== '') autofocus @endif>
                     <button type="button" class="auth-password-toggle" data-password-toggle="password" aria-label="Show password">Show</button>
                 </div>
             </div>
