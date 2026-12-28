@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\EmployeeAccountCreated;
 use App\Models\EmployeeLocationRecord;
 use App\Models\Holiday;
 use App\Models\LeaveRequest;
@@ -15,10 +16,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
+use SensitiveParameter;
+use Throwable;
 
 class PortalController extends Controller
 {
@@ -378,6 +382,10 @@ class PortalController extends Controller
             $request->merge(['username' => Str::lower(trim((string) $request->input('username')))]);
         }
 
+        if ($request->filled('email')) {
+            $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
+        }
+
         if ($request->filled('email') && ! $request->filled('username')) {
             $request->merge(['username' => Str::lower(trim((string) $request->input('employee_id')))]);
         }
@@ -397,13 +405,45 @@ class PortalController extends Controller
         ]);
 
         $validated['username'] = Str::lower($validated['username']);
-        $validated['email'] = isset($validated['email']) ? Str::lower($validated['email']) : null;
+        $validated['email'] ??= null;
 
         $employee = new User([...$validated, 'role' => 'employee', 'active' => true]);
         $employee->admin_issued_password = $validated['password'];
         $employee->save();
 
-        return back()->with('success', 'Employee account created.');
+        if ($employee->email === null) {
+            return back()->with('success', 'Employee account created.');
+        }
+
+        if (! $this->emailAccountCredentials($employee, $validated['password'])) {
+            return back()
+                ->with('success', 'Employee account created.')
+                ->with('warning', "The sign-in details could not be emailed to {$employee->email}. Share the username and password with the employee privately.");
+        }
+
+        return back()->with('success', "Employee account created. The username and password were emailed to {$employee->email}.");
+    }
+
+    /**
+     * Email a new account's username and password. A mail problem is reported instead of thrown,
+     * because the account itself has already been saved.
+     */
+    private function emailAccountCredentials(User $employee, #[SensitiveParameter] string $temporaryPassword): bool
+    {
+        // The log mailer delivers nothing and would leave the password readable in the log file.
+        if (config('mail.default') === 'log') {
+            return false;
+        }
+
+        try {
+            Mail::to($employee->email)->send(new EmployeeAccountCreated($employee, $temporaryPassword));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return false;
+        }
+
+        return true;
     }
 
     public function setEmployeeStatus(User $user): RedirectResponse

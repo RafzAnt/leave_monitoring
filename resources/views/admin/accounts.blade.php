@@ -56,6 +56,11 @@
                     <input id="account-username" name="username" value="{{ old('username') }}" autocomplete="username" required>
                 </div>
                 <div class="field">
+                    <label for="account-email">Email Address <span class="field-optional">(optional)</span></label>
+                    <input id="account-email" type="email" name="email" value="{{ old('email') }}" placeholder="e.g. juan.delacruz@gmail.com" maxlength="255" autocomplete="off" aria-describedby="account-email-help">
+                    <p id="account-email-help" class="field-help">The username and temporary password are sent to this address when you create the account.</p>
+                </div>
+                <div class="field">
                     <label for="account-password">Temporary Password</label>
                     <div class="password-wrapper">
                         <input id="account-password" type="password" name="password" minlength="12" autocomplete="new-password" required>

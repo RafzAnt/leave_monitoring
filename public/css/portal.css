@@ -449,6 +449,7 @@ input:focus,select:focus,textarea:focus{border-color:#3b82f6;outline:none;box-sh
 .alert{border:1px solid transparent;border-left-width:4px}
 .alert-success{border-color:#21865b33;border-left-color:#21865b}
 .alert-error{border-color:#c8464633;border-left-color:#c84646}
+.alert-warning{border-color:#a66a0d33;border-left-color:#a66a0d;background:#fff4df;color:#7a4d06}
 body[data-theme="dark"] table:not([class]) th{background:var(--light);color:var(--muted)}
 body[data-theme="dark"] .btn:hover{background:#0d67b4}
 body[data-theme="dark"] .btn.light:hover{background:#335574}
@@ -461,6 +462,7 @@ body[data-theme="dark"] .status.Pending{background:#3a3020;color:#ffd88a}
 body[data-theme="dark"] .status.Rejected,body[data-theme="dark"] .inactive-status{background:#4a2424;color:#ffb3b3}
 body[data-theme="dark"] .alert-success{background:#1f3a2c;color:#a7e3c0}
 body[data-theme="dark"] .alert-error{background:#4a2424;color:#ffc4c4}
+body[data-theme="dark"] .alert-warning{background:#3a3020;color:#ffd88a}
 body[data-theme="dark"] .modal-panel .form-actions{background:var(--surface)}
 body[data-theme="dark"] .calendar-legend i{background:#1d3347}
 body[data-theme="dark"] .calendar-legend i.is-leave{background:#4a2424}

@@ -189,6 +189,10 @@
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
 
+            @if (session('warning'))
+                <div class="alert alert-warning" role="alert">{{ session('warning') }}</div>
+            @endif
+
             @if ($errors->any())
                 <div class="alert alert-error">{{ $errors->first() }}</div>
             @endif
