@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(AddSecurityHeaders::class);
 
-        if (env('APP_ENV', 'production') === 'local') {
+        if (env('APP_ENV', 'production') === 'local' || env('TRUST_PROXIES', false)) {
             $middleware->trustProxies(at: '*');
         }
 

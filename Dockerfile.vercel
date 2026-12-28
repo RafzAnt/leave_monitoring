@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+
+FROM dunglas/frankenphp:1-php8.4-bookworm AS base
+WORKDIR /app
+RUN install-php-extensions intl opcache pdo_pgsql zip
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+FROM base AS dependencies
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader --prefer-dist
+COPY . .
+RUN mkdir -p bootstrap/cache storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
+    && composer dump-autoload --no-dev --optimize \
+    && php artisan view:cache
+
+FROM base AS runtime
+
+# Chromium draws the downloadable CS Form No. 6 (LeaveApplicationPdfController).
+# Its own sandbox cannot start inside a container, so the wrapper turns it off;
+# it only ever opens the HTML file this application writes.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends chromium fonts-liberation \
+    && rm -rf /var/lib/apt/lists/* \
+    && printf '#!/bin/sh\nexec /usr/bin/chromium --no-sandbox --disable-dev-shm-usage "$@"\n' > /usr/local/bin/leave-form-browser \
+    && chmod +x /usr/local/bin/leave-form-browser
+
+COPY Caddyfile /etc/frankenphp/Caddyfile
+COPY --from=dependencies --chown=www-data:www-data /app /app
+
+RUN setcap cap_net_bind_service=+ep /usr/local/bin/frankenphp \
+    && mkdir -p /config/caddy /data/caddy \
+    && chown -R www-data:www-data /config /data
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    HOME=/tmp \
+    LEAVE_FORM_PDF_BROWSER=/usr/local/bin/leave-form-browser \
+    LOG_CHANNEL=stderr \
+    PORT=80 \
+    TRUST_PROXIES=true
+
+USER www-data
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile", "--adapter", "caddyfile"]
